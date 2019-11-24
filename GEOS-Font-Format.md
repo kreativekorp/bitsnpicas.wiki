@@ -1,4 +1,4 @@
-# Standard GEOS Fonts
+## Standard GEOS Fonts
 
 GEOS font files are VLIR files in which each available point size corresponds to a VLIR record. The 9 point font is stored in record 9, the 12 point font in record 12, and so on.
 
@@ -43,7 +43,7 @@ The GEOS file info block for a GEOS font file contains additional information. S
 | `$9C-$9D`  | font ID × 64 + point size    | 2    |
 | `$9E-$9F`  | font ID × 64 + point size    | 2    |
 
-# Mega Fonts
+## Mega Fonts
 
 Mega fonts are larger fonts designed for desktop publishing that split the font bitmap between multiple VLIR records to avoid memory limitations. Only geoPublish supports these fonts natively.
 
@@ -61,7 +61,7 @@ Records in mega fonts use the same format as standard fonts. However, each recor
 
 Bits'N'Picas detects mega fonts by the presence of a record 54 with a bitmap offset of the length of the record or greater.
 
-# Extended GEOS Fonts
+## Extended GEOS Fonts
 
 Bits'N'Picas can generate GEOS fonts with additional tables for kerning and Unicode support. These fonts contain additional fields in the header at the start of a record for offsets to a kerning table and a UTF-8 master table (more on that later).
 
@@ -99,7 +99,7 @@ In mega fonts, only record 54 contains UTF-8 tables.
 
 Bits'N'Picas places the UTF-8 tables after the bitmap.
 
-## The UTF-8 Encoding
+### The UTF-8 Encoding
 
 UTF-8 is a variable-length encoding of Unicode. In UTF-8, a single character is encoded using a sequence of anywhere from 1 to 4 bytes.
 
@@ -115,7 +115,7 @@ A lead byte of `$F6` to `$FF` is invalid.
 
 The structure of the UTF-8 tables highly reflects this encoding scheme, hence their name.
 
-## Abbreviated Fonts and Abbreviated Font Pointers
+### Abbreviated Fonts and Abbreviated Font Pointers
 
 A frequently-occurring structure in the UTF-8 tables is the abbreviated font pointer. This is a pointer to an abbreviated font in another VLIR record.
 
@@ -131,7 +131,7 @@ Bits'N'Picas places abbreviated fonts starting in record 125. The record number 
 
 There is also a complete list of all abbreviated font pointers stored in record 126. None of the records described here are listed in the info block.
 
-## The UTF-8 Master Table
+### The UTF-8 Master Table
 
 The extended font header points to the UTF-8 master table. The UTF-8 master table consists of abbreviated font pointers or subtable offsets for every valid UTF-8 lead byte. If there are no glyphs in the font for the character range covered by a certain lead byte, that lead byte's entry will be set to zero. (Entries for `$C0`, `$C1`, and `$F5`, which can only be used for overlong encodings, should also be set to zero.)
 
@@ -162,7 +162,7 @@ Entries for lead bytes for three-byte sequences will point to a *high character 
 
 Entries for lead bytes for four-byte sequences will point to an *astral character subtable* with 64 offsets to a high character subtable. See below.
 
-## UTF-8 High Character Subtables
+### UTF-8 High Character Subtables
 
 Master table entries for lead bytes for three-byte sequences will point to a *high character subtable* with 64 abbreviated font pointers, one for each possible continuation byte. The first continuation byte in the sequence will determine which of the 64 entries in the high character subtable to follow, and the second continuation byte will determine which of the 64 characters in the abbreviated font will be rendered. If there are no glyphs in the font for the character range covered by a certain continuation byte, that continuation byte's entry will be set to zero.
 
@@ -174,7 +174,7 @@ Master table entries for lead bytes for three-byte sequences will point to a *hi
 | `+$F8-$FB` | abbreviated font pointer for continuation byte `$BE` | 4    |
 | `+$FC-$FF` | abbreviated font pointer for continuation byte `$BF` | 4    |
 
-## UTF-8 Astral Character Subtables
+### UTF-8 Astral Character Subtables
 
 Master table entries for lead bytes for four-byte sequences will point to an *astral character subtable* with 64 offsets to a high character subtable, one for each possible continuation byte. The first continuation byte in the sequence will determine which of the 64 entries in the astral character subtable to follow, the second continuation byte will determine which of the 64 entries in the high character subtable to follow, and the final continuation byte will determine which of the 64 characters in the abbreviated font will be rendered. (Whew.) If there are no glyphs in the font for the character range covered by a certain continuation byte, that continuation byte's entry will be set to zero.
 
@@ -186,7 +186,7 @@ Master table entries for lead bytes for four-byte sequences will point to an *as
 | `+$7C-$7D` | offset to high subtable for continuation byte `$BE`  | 2    |
 | `+$7E-$7F` | offset to high subtable for continuation byte `$BF`  | 2    |
 
-## Summary of UTF-8 Handling
+### Summary of UTF-8 Handling
 
 | Lead Byte  |                                            | Cont Byte  |                                            | Cont Byte  |                                            | Cont Byte  |                                |
 | ---------- | ------------------------------------------ | ---------- | ------------------------------------------ | ---------- | ------------------------------------------ | ---------- | ------------------------------ |
