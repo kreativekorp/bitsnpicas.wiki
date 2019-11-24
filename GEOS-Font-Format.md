@@ -188,11 +188,11 @@ Master table entries for lead bytes for four-byte sequences will point to an *as
 
 ### Summary of UTF-8 Handling
 
-| Lead Byte  |                                  | Cont Byte  |                                  | Cont Byte  |                                | Cont Byte  |                                |
-| ---------- | -------------------------------- | ---------- | -------------------------------- | ---------- | ------------------------------ | ---------- | ------------------------------ |
-| `$00-$7F`  | character in standard ASCII font |            |                                  |            |                                |            |                                |
-| `$80-$BF`  | invalid                          |            |                                  |            |                                |            |                                |
-| `$C0-$DF`  | AFP in master table              | `$80-$BF`  | character in abbreviated font    |            |                                |            |                                |
-| `$E0-$EF`  | offset to HCS in master table    | `$80-$BF`  | AFP in high subtable             | `$80-$BF`  | character in abbreviated font  |            |                                |
-| `$F0-$F5`  | offset to ACS in master table    | `$80-$BF`  | offset to HCS in astral subtable | `$80-$BF`  | AFP in high subtable           | `$80-$BF`  | character in abbreviated font  |
-| `$F6-$FF`  | invalid                          |            |                                  |            |                                |            |                                |
+| Lead Byte  |                                | Cont Byte  |                                  | Cont Byte  |                          | Cont Byte  |                          |
+| ---------- | ------------------------------ | ---------- | -------------------------------- | ---------- | ------------------------ | ---------- | ------------------------ |
+| `$00-$7F`  | character in standard font     |            |                                  |            |                          |            |                          |
+| `$80-$BF`  | invalid                        |            |                                  |            |                          |            |                          |
+| `$C0-$DF`  | AFP in master table            | `$80-$BF`  | character in abbr. font          |            |                          |            |                          |
+| `$E0-$EF`  | offset to HCS in master table  | `$80-$BF`  | AFP in high subtable             | `$80-$BF`  | character in abbr. font  |            |                          |
+| `$F0-$F5`  | offset to ACS in master table  | `$80-$BF`  | offset to HCS in astral subtable | `$80-$BF`  | AFP in high subtable     | `$80-$BF`  | character in abbr. font  |
+| `$F6-$FF`  | invalid                        |            |                                  |            |                          |            |                          |
