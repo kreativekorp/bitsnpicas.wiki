@@ -72,10 +72,25 @@ Bits'N'Picas can generate GEOS fonts with additional tables for kerning and Unic
 | `$03`      | height                       | 1    |
 | `$04-$05`  | offset to x-coord table      | 2    |
 | `$06-$07`  | offset to bitmap             | 2    |
-| `$08-$09`  | offset to kerning table      | 2    |
-| `$0A-$0B`  | offset to UTF-8 master table | 2    |
+| `$08-$09`  | extended header flags        | 2    |
+| `$0A-$0B`  | offset to kerning table      | 2    |
+| `$0C-$0D`  | offset to UTF-8 master table | 2    |
 
-If `$04-$05` and `$06-$07` are both ≥ `$0A` and `$08-$09` is not zero, the font contains a kerning table. The kerning table contains exactly 96 entries, one for each ASCII character from `$20` to `$7F`, each of which consists of a (signed) x offset and an (unsigned) advance width. (The exclusion of a kerning table corresponds to an x offset of zero and an advance width of the difference between ending and starting x-coordinates.)
+The flag word at `$08-$09` determines whether this is an extended header and which additional tables are present. The header is an extended header and the rest of the flags are valid only if the most significant bit is set. In a standard GEOS font, this location will instead contain the first x-coordinate, which of course is unlikely to have the most significant bit set.
+
+| Bit  | Mask     | Value                                                                                                            |
+| ---- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| 15   | `$8000`  | If set, the rest of the flags are valid. If cleared, the flag word is actually the first x-coordinate.           |
+| 14   | `$4000`  | If set, this is an abbreviated font with only 64 glyphs (more on that later). If cleared, 96 glyphs are present. |
+| 13   | `$2000`  | If set, the font contains a kerning table, and `$0A-$0B` contains an offset to the kerning table.                |
+| 12   | `$1000`  | If set, the font contains UTF-8 tables, and `$0C-$0D` contains an offset to the UTF-8 master table.              |
+| 11   | `$0800`  | Reserved, should be zero.                                                                                        |
+| 10   | `$0400`  | Reserved, should be zero.                                                                                        |
+| ...  | ...      | Reserved, should be zero.                                                                                        |
+| 1    | `$0002`  | Reserved, should be zero.                                                                                        |
+| 0    | `$0001`  | Reserved, should be zero.                                                                                        |
+
+If both bits 15 and 13 of the flag word are set, the font contains a kerning table, and `$0A-$0B` contains an offset to the kerning table. The kerning table contains exactly 96 entries, one for each ASCII character from `$20` to `$7F`, each of which consists of a (signed) x offset and an (unsigned) advance width. (The exclusion of a kerning table corresponds to an x offset of zero and an advance width of the difference between ending and starting x-coordinates.)
 
 |            | Kerning Table                |      |
 | ---------- | ---------------------------- | ---- |
@@ -93,7 +108,7 @@ In mega fonts, the kerning table is present in all records if it is present at a
 
 Bits'N'Picas places the kerning table between the x-coordinate table and the bitmap.
 
-If `$04-$05`, `$06-$07`, and `$08-$09` are all ≥ `$0C` and `$0A-$0B` is not zero, the font contains UTF-8 tables. The UTF-8 tables are much more complicated compared to the other tables encountered so far, so will require much additional explanation.
+If both bits 15 and 12 of the flag word are set, the font contains UTF-8 tables, and `$0C-$0D` contains an offset to the UTF-8 master table. The UTF-8 tables are much more complicated compared to the other tables encountered so far, so will require much additional explanation.
 
 In mega fonts, only record 54 contains UTF-8 tables.
 
