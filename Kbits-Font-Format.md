@@ -27,7 +27,7 @@ Name chunks associate strings with the font. These strings may be copyright noti
 | int32  | magic number `0x6E616D65` (`name`) for name chunk   |
 | int32  | version number; only version 1 is currently defined |
 | int32  | name type                                           |
-| int16  | name length                                         |
+| int16  | name length in bytes                                |
 | byte[] | UTF-8 encoded string                                |
 
 The following values are supported for the *name type* field, inherited from the TrueType `name` table specification:
