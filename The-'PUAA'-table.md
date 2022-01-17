@@ -94,8 +94,60 @@ This entry type is used for `Canonical_Combining_Class` from `UnicodeData.txt` a
 
 ### Entry Type 5 (`Hexadecimal`)
 
-The `entryData` field contains a single code point. The value of the entry applies to the entire range of code points.
+The `entryData` field contains a single code point value. The value of the entry applies to the entire range of code points.
 
 This entry type is used for properties such as `Bidi_Mirroring_Glyph` and `Simple_Uppercase_Mapping`.
 
-TBC
+### Entry Type 6 (`HexMultiple`)
+
+The `entryData` field contains an offset in bytes from the start of the table to an array of code point values. The array starts with the number of code point values, which should equal the number of code points covered by the entry:
+
+| Type | Name | Description |
+| ---- | ---- | ---- |
+| `UInt16` | `valueCount` | The number of values. Should equal `lastCodePoint - firstCodePoint + 1`. |
+| `UInt32` | `valueData[valueCount]` | The array of values, each interpreted as in entry type 5. |
+
+The first code point value applies to `firstCodePoint`, the second to `firstCodePoint + 1`, and so on. Each `valueData` field contains a single code point value, as in entry type 5.
+
+This entry type is used for properties such as `Bidi_Mirroring_Glyph` and `Simple_Uppercase_Mapping`.
+
+### Entry Type 7 (`HexSequence`)
+
+The `entryData` field contains an offset in bytes from the start of the table to an array. The array contains any number of code point values, interpreted as in entry type 5.
+
+| Type | Name | Description |
+| ---- | ---- | ---- |
+| `UInt16` | `valueCount` | The number of code point values. |
+| `UInt32` | `valueData[valueCount]` | The array of code point values. |
+
+The array itself is the value of the entry, which applies to the entire range of code points.
+
+This entry type is used for the `Decomposition_Mapping` property from `UnicodeData.txt`.
+
+### Entry Type 8 (`CaseMapping`)
+
+The `entryData` field contains an offset in bytes from the start of the table to an array. The array contains any number of code point values, interpreted as in entry type 5, followed by one string value, interpreted as in entry type 1.
+
+| Type | Name | Description |
+| ---- | ---- | ---- |
+| `UInt16` | `valueCount` | The number of values: the number of code points, plus 1. |
+| `UInt32` | `mappingValueData[valueCount-1]` | The array of code point values. |
+| `UInt32` | `conditionValueData` | The condition value, interpreted as in entry type 1. |
+
+The array itself is the value of the entry, which applies to the entire range of code points.
+
+This entry type is used for the special casing properties from `SpecialCasing.txt`.
+
+### Entry Type 9 (`NameAlias`)
+
+The `entryData` field contains an offset in bytes from the start of the table to an array. The array contains two string values, interpreted as in entry type 1.
+
+| Type | Name | Description |
+| ---- | ---- | ---- |
+| `UInt16` | `valueCount` | The number of values. Must equal 2. |
+| `UInt32` | `aliasValueData` | The alias value, interpreted as in entry type 1. |
+| `UInt32` | `typeValueData` | The type value, interpreted as in entry type 1. |
+
+The array itself is the value of the entry, which applies to the entire range of code points.
+
+This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
