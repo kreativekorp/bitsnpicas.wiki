@@ -152,7 +152,7 @@ The array itself is the value of the entry, which applies to the entire range of
 
 This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 
-## Property Name Values
+## Property Names
 
 | Property                              | Source File                           | Entry Type (Typical)                                  |
 | ------------------------------------- | ------------------------------------- | ----------------------------------------------------- |
