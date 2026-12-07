@@ -151,3 +151,203 @@ The `entryData` field contains an offset in bytes from the start of the table to
 The array itself is the value of the entry, which applies to the entire range of code points.
 
 This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
+
+## Property Name Values
+
+| Property                              | Source File                           | Entry Type (Typical)                                  |
+| ------------------------------------- | ------------------------------------- | ----------------------------------------------------- |
+| `Age`                                 | `DerivedAge.txt`                      | `Single`, `Multiple`                                  |
+| `ASCII_Hex_Digit`                     | `PropList.txt`                        | `Boolean`                                             |
+| `Bidi_Class`                          | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Bidi_Control`                        | `PropList.txt`                        | `Boolean`                                             |
+| `Bidi_Mirrored`                       | `UnicodeData.txt`                     | `Boolean`                                             |
+| `Bidi_Mirroring_Glyph`                | `BidiMirroring.txt`                   | `Hexadecimal`, `HexMultiple`                          |
+| `Bidi_Paired_Bracket`                 | `BidiBrackets.txt`                    | `Hexadecimal`, `HexMultiple`                          |
+| `Bidi_Paired_Bracket_Type`            | `BidiBrackets.txt`                    | `Single`, `Multiple`                                  |
+| `Block`                               | `Blocks.txt`                          | `Single`                                              |
+| `Canonical_Combining_Class`           | `UnicodeData.txt`                     | `Decimal`                                             |
+| `Composition_Exclusion`               | `CompositionExclusions.txt`           | `Boolean`                                             |
+| `Dash`                                | `PropList.txt`                        | `Boolean`                                             |
+| `Decomposition_Mapping`               | `UnicodeData.txt`                     | `HexSequence`                                         |
+| `Decomposition_Type`                  | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Deprecated`                          | `PropList.txt`                        | `Boolean`                                             |
+| `Diacritic`                           | `PropList.txt`                        | `Boolean`                                             |
+| `East_Asian_Width`                    | `EastAsianWidth.txt`                  | `Single`, `Multiple`                                  |
+| `Emoji`                               | `emoji-data.txt`                      | `Boolean`                                             |
+| `Emoji_Component`                     | `emoji-data.txt`                      | `Boolean`                                             |
+| `Emoji_Modifier`                      | `emoji-data.txt`                      | `Boolean`                                             |
+| `Emoji_Modifier_Base`                 | `emoji-data.txt`                      | `Boolean`                                             |
+| `Emoji_Presentation`                  | `emoji-data.txt`                      | `Boolean`                                             |
+| `Equivalent_Unified_Ideograph`        | `EquivalentUnifiedIdeograph.txt`      | `Hexadecimal`, `HexMultiple`                          |
+| `Extended_Pictographic`               | `emoji-data.txt`                      | `Boolean`                                             |
+| `Extender`                            | `PropList.txt`                        | `Boolean`                                             |
+| `General_Category`                    | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Grapheme_Cluster_Break`              | `GraphemeBreakProperty.txt`           | `Single`, `Multiple`                                  |
+| `Hangul_Syllable_Type`                | `HangulSyllableType.txt`              | `Single`, `Multiple`                                  |
+| `Hex_Digit`                           | `PropList.txt`                        | `Boolean`                                             |
+| `Hyphen`                              | `PropList.txt`                        | `Boolean`                                             |
+| `ID_Compat_Math_Continue`             | `PropList.txt`                        | `Boolean`                                             |
+| `ID_Compat_Math_Start`                | `PropList.txt`                        | `Boolean`                                             |
+| `Ideographic`                         | `PropList.txt`                        | `Boolean`                                             |
+| `IDS_Binary_Operator`                 | `PropList.txt`                        | `Boolean`                                             |
+| `IDS_Trinary_Operator`                | `PropList.txt`                        | `Boolean`                                             |
+| `IDS_Unary_Operator`                  | `PropList.txt`                        | `Boolean`                                             |
+| `Indic_Positional_Category`           | `IndicPositionalCategory.txt`         | `Single`, `Multiple`                                  |
+| `Indic_Syllabic_Category`             | `IndicSyllabicCategory.txt`           | `Single`, `Multiple`                                  |
+| `ISO_Comment`                         | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Jamo_Short_Name`                     | `Jamo.txt`                            | `Single`                                              |
+| `Join_Control`                        | `PropList.txt`                        | `Boolean`                                             |
+| `Joining_Group`                       | `ArabicShaping.txt`                   | `Single`, `Multiple`                                  |
+| `Joining_Type`                        | `ArabicShaping.txt`                   | `Single`, `Multiple`                                  |
+| `Line_Break`                          | `LineBreak.txt`                       | `Single`, `Multiple`                                  |
+| `Logical_Order_Exception`             | `PropList.txt`                        | `Boolean`                                             |
+| `Lowercase_Mapping`                   | `SpecialCasing.txt`                   | `CaseMapping`                                         |
+| `Name`                                | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Name_Alias`                          | `NameAliases.txt`                     | `NameAlias`                                           |
+| `Noncharacter_Code_Point`             | `PropList.txt`                        | `Boolean`                                             |
+| `Numeric_Type`                        | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Numeric_Value`                       | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Other_Alphabetic`                    | `PropList.txt`                        | `Boolean`                                             |
+| `Other_Default_Ignorable_Code_Point`  | `PropList.txt`                        | `Boolean`                                             |
+| `Other_Grapheme_Extend`               | `PropList.txt`                        | `Boolean`                                             |
+| `Other_ID_Continue`                   | `PropList.txt`                        | `Boolean`                                             |
+| `Other_ID_Start`                      | `PropList.txt`                        | `Boolean`                                             |
+| `Other_Lowercase`                     | `PropList.txt`                        | `Boolean`                                             |
+| `Other_Math`                          | `PropList.txt`                        | `Boolean`                                             |
+| `Other_Uppercase`                     | `PropList.txt`                        | `Boolean`                                             |
+| `Pattern_Syntax`                      | `PropList.txt`                        | `Boolean`                                             |
+| `Pattern_White_Space`                 | `PropList.txt`                        | `Boolean`                                             |
+| `Prepended_Concatenation_Mark`        | `PropList.txt`                        | `Boolean`                                             |
+| `Quotation_Mark`                      | `PropList.txt`                        | `Boolean`                                             |
+| `Radical`                             | `PropList.txt`                        | `Boolean`                                             |
+| `Regional_Indicator`                  | `PropList.txt`                        | `Boolean`                                             |
+| `Script`                              | `Scripts.txt`                         | `Single`, `Multiple`                                  |
+| `Script_Extensions`                   | `ScriptExtensions.txt`                | `Single`, `Multiple`                                  |
+| `Sentence_Break`                      | `SentenceBreakProperty.txt`           | `Single`, `Multiple`                                  |
+| `Sentence_Terminal`                   | `PropList.txt`                        | `Boolean`                                             |
+| `Simple_Lowercase_Mapping`            | `UnicodeData.txt`                     | `Hexadecimal`, `HexMultiple`                          |
+| `Simple_Titlecase_Mapping`            | `UnicodeData.txt`                     | `Hexadecimal`, `HexMultiple`                          |
+| `Simple_Uppercase_Mapping`            | `UnicodeData.txt`                     | `Hexadecimal`, `HexMultiple`                          |
+| `Soft_Dotted`                         | `PropList.txt`                        | `Boolean`                                             |
+| `Terminal_Punctuation`                | `PropList.txt`                        | `Boolean`                                             |
+| `Titlecase_Mapping`                   | `SpecialCasing.txt`                   | `CaseMapping`                                         |
+| `Unicode_1_Name`                      | `UnicodeData.txt`                     | `Single`, `Multiple`                                  |
+| `Unified_Ideograph`                   | `PropList.txt`                        | `Boolean`                                             |
+| `Uppercase_Mapping`                   | `SpecialCasing.txt`                   | `CaseMapping`                                         |
+| `Variation_Selector`                  | `PropList.txt`                        | `Boolean`                                             |
+| `Vertical_Orientation`                | `VerticalOrientation.txt`             | `Single`, `Multiple`                                  |
+| `White_Space`                         | `PropList.txt`                        | `Boolean`                                             |
+| `Word_Break`                          | `WordBreakProperty.txt`               | `Single`, `Multiple`                                  |
+| `kAccountingNumeric`                  | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kAlternateTotalStrokes`              | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kBigFive`                            | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kCangjie`                            | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kCantonese`                          | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kCCCII`                              | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kCheungBauer`                        | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kCheungBauerIndex`                   | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kCihaiT`                             | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kCNS1986`                            | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kCNS1992`                            | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kCompatibilityVariant`               | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kCowles`                             | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kDaeJaweon`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kDefinition`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kEACC`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kFenn`                               | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kFennIndex`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kFourCornerCode`                     | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kFrequency`                          | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kGB0`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGB1`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGB3`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGB5`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGB7`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGB8`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kGradeLevel`                         | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kGSR`                                | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kHangul`                             | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kHanYu`                              | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kHanyuPinlu`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kHanyuPinyin`                        | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kHDZRadBreak`                        | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kHKGlyph`                            | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kHKSCS`                              | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kIBMJapan`                           | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kIICore`                             | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_GSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_HSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_JSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_KPSource`                       | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_KSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_MSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_SSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_TSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_UKSource`                       | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_USource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRG_VSource`                        | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kIRGDaeJaweon`                       | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kIRGDaiKanwaZiten`                   | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kIRGHanyuDaZidian`                   | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kIRGKangXi`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kJa`                                 | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kJapanese`                           | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kJapaneseKun`                        | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kJapaneseOn`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kJinmeiyoKanji`                      | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kJis0`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kJIS0213`                            | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kJis1`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kJoyoKanji`                          | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKangXi`                             | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kKarlgren`                           | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kKorean`                             | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kKoreanEducationHanja`               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKoreanName`                         | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKPS0`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKPS1`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKSC0`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kKSC1`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kLau`                                | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kMainlandTelegraph`                  | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kMandarin`                           | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kMatthews`                           | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kMeyerWempe`                         | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kMojiJoho`                           | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kMorohashi`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kNelson`                             | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kOtherNumeric`                       | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kPhonetic`                           | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kPrimaryNumeric`                     | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kPseudoGB1`                          | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kReading`                            | `NushuSources.txt`                    | `Single`, `Multiple`                                  |
+| `kRSAdobe_Japan1_6`                   | `Unihan_RadicalStrokeCounts.txt`      | `Single`, `Multiple`                                  |
+| `kRSJapanese`                         | `Unihan_RadicalStrokeCounts.txt`      | `Single`, `Multiple`                                  |
+| `kRSKangXi`                           | `Unihan_RadicalStrokeCounts.txt`      | `Single`, `Multiple`                                  |
+| `kRSKanWa`                            | `Unihan_RadicalStrokeCounts.txt`      | `Single`, `Multiple`                                  |
+| `kRSKorean`                           | `Unihan_RadicalStrokeCounts.txt`      | `Single`, `Multiple`                                  |
+| `kRSTUnicode`                         | `TangutSources.txt`                   | `Single`, `Multiple`                                  |
+| `kRSUnicode`                          | `Unihan_IRGSources.txt`               | `Single`, `Multiple`                                  |
+| `kSBGY`                               | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kSemanticVariant`                    | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kSimplifiedVariant`                  | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kSMSZD2003Index`                     | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
+| `kSMSZD2003Readings`                  | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kSpecializedSemanticVariant`         | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kSpoofingVariant`                    | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kSrc_NushuDuben`                     | `NushuSources.txt`                    | `Single`, `Multiple`                                  |
+| `kStrange`                            | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kTaiwanTelegraph`                    | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kTang`                               | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kTGH`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kTGHZ2013`                           | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kTGT_MergedSrc`                      | `TangutSources.txt`                   | `Single`, `Multiple`                                  |
+| `kTotalStrokes`                       | `Unihan_IRGSources.txt`               | `Decimal`                                             |
+| `kTraditionalVariant`                 | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kUnihanCore2020`                     | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
+| `kVietnamese`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kVietnameseNumeric`                  | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kXerox`                              | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kXHC1983`                            | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kZhuangNumeric`                      | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kZVariant`                           | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
