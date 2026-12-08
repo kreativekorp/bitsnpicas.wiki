@@ -132,11 +132,11 @@ The `entryData` field contains an offset in bytes from the start of the table to
 | ---- | ---- | ---- |
 | `UInt16` | `valueCount` | The number of values: the number of code points, plus 1. |
 | `UInt32` | `mappingValueData[valueCount-1]` | The array of code point values. |
-| `UInt32` | `conditionValueData` | The condition value, interpreted as in entry type 1. |
+| `UInt32` | `conditionValueData` | The status or condition value, interpreted as in entry type 1. |
 
 The array itself is the value of the entry, which applies to the entire range of code points.
 
-This entry type is used for the special casing properties from `SpecialCasing.txt`.
+This entry type is used for the `Case_Folding` property from `CaseFolding.txt` and the special casing properties from `SpecialCasing.txt`.
 
 ### Entry Type 9 (`NameAlias`)
 
@@ -166,6 +166,7 @@ This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 | `Bidi_Paired_Bracket_Type`            | `BidiBrackets.txt`                    | `Single`, `Multiple`                                  |
 | `Block`                               | `Blocks.txt`                          | `Single`                                              |
 | `Canonical_Combining_Class`           | `UnicodeData.txt`                     | `Decimal`                                             |
+| `Case_Folding`                        | `CaseFolding.txt`                     | `CaseMapping`                                         |
 | `Composition_Exclusion`               | `CompositionExclusions.txt`           | `Boolean`                                             |
 | `Dash`                                | `PropList.txt`                        | `Boolean`                                             |
 | `Decomposition_Mapping`               | `UnicodeData.txt`                     | `HexSequence`                                         |
@@ -254,6 +255,7 @@ This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 | `kDaeJaweon`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
 | `kDefinition`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kEACC`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
+| `kFanqie`                             | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kFenn`                               | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
 | `kFennIndex`                          | `Unihan_DictionaryIndices.txt`        | `Single`, `Multiple`                                  |
 | `kFourCornerCode`                     | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
@@ -293,6 +295,8 @@ This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 | `kJa`                                 | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kJapanese`                           | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kJapaneseKun`                        | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kJapaneseNewVariant`                 | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
+| `kJapaneseOldVariant`                 | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
 | `kJapaneseOn`                         | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kJinmeiyoKanji`                      | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kJis0`                               | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
@@ -339,6 +343,7 @@ This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 | `kStrange`                            | `Unihan_DictionaryLikeData.txt`       | `Single`, `Multiple`                                  |
 | `kTaiwanTelegraph`                    | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kTang`                               | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kTayNumeric`                         | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kTGH`                                | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kTGHZ2013`                           | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kTGT_MergedSrc`                      | `TangutSources.txt`                   | `Single`, `Multiple`                                  |
@@ -349,5 +354,6 @@ This entry type is used for the `Name_Alias` property from `NameAliases.txt`.
 | `kVietnameseNumeric`                  | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kXerox`                              | `Unihan_OtherMappings.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kXHC1983`                            | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
+| `kZhuang`                             | `Unihan_Readings.txt`                 | `Single`, `Multiple`                                  |
 | `kZhuangNumeric`                      | `Unihan_NumericValues.txt`            | `Decimal`, `Single`, `Multiple`                       |
 | `kZVariant`                           | `Unihan_Variants.txt`                 | `Hexadecimal`, `HexMultiple`, `Single`, `Multiple`    |
